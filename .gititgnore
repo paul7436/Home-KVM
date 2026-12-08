@@ -1,0 +1,11 @@
+# Build output
+/build/
+/home-kvm
+
+# Analysis output
+/dumps/
+/logs/
+*.dump
+
+# Real samples: never committed (reference them by SHA-256 hash)
+/malware/
