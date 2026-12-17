@@ -10,13 +10,13 @@ int main(int argc, char **argv) {
     fprintf(stderr, "Usage: %s <filename>\n", argv[0]);
     return EXIT_FAILURE;
   }
-    if (init(&vm_instance) < 0) {
+  if (init(&vm_instance) < 0) {
     fprintf(stderr, "Failed to initialize VM\n");
     return EXIT_FAILURE;
   }
 
   struct vcpu vcpu_instance;
-  if (init_vcpu(&vcpu_instance, &vm_instance) < 0) {
+  if (init_vcpu(&vm_instance, &vcpu_instance) < 0) {
     destroy(&vm_instance);
     return EXIT_FAILURE;
   }

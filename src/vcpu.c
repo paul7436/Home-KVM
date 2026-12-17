@@ -5,7 +5,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
-int init_vcpu(struct vcpu *vcpu, struct vm *vm) {
+int init_vcpu(struct vm *vm, struct vcpu *vcpu) {
   int size = ioctl(vm->desc, KVM_GET_VCPU_MMAP_SIZE, 0);
   if (size < 0) {
     perror("KVM_GET_VCPU_MMAP_SIZE");
