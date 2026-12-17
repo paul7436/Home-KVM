@@ -1,0 +1,39 @@
+#include "vcpu.h"
+
+#include <stdio.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+
+int init_vcpu(struct vcpu *vcpu, struct vm *vm) {
+  int size = ioctl(vm->desc, KVM_GET_VCPU_MMAP_SIZE, 0);
+  if (size < 0) {
+    perror("KVM_GET_VCPU_MMAP_SIZE");
+    return -1;
+  }
+  vcpu->run_size = size;
+
+  vcpu->desc = ioctl(vm->vm_desc, KVM_CREATE_VCPU, 0);
+  if (vcpu->desc < 0) {
+    perror("KVM_CREATE_VCPU");
+    return -1;
+  }
+
+  vcpu->run = mmap(NULL, vcpu->run_size, PROT_READ | PROT_WRITE, MAP_SHARED,
+                   vcpu->desc, 0);
+  if (vcpu->run == MAP_FAILED) {
+    perror("mmap kvm_run");
+    goto err_close_desc;
+  }
+
+  return 0;
+
+err_close_desc:
+  close(vcpu->desc);
+  return -1;
+}
+
+void destroy_vcpu(struct vcpu *vcpu) {
+  munmap(vcpu->run, vcpu->run_size);
+  close(vcpu->desc);
+}
