@@ -2,6 +2,7 @@
 #define VM_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 struct vm {
   int desc;
@@ -11,6 +12,9 @@ struct vm {
 };
 
 int init(struct vm *vm);
+
+int copy_to_guest(struct vm *vm, uint64_t guest_phys_addr, const void *src,
+                  size_t size);
 
 void destroy(struct vm *vm);
 
