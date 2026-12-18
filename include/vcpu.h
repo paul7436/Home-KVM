@@ -5,6 +5,7 @@
 
 #include <linux/kvm.h>
 #include <stddef.h>
+#include <stdint.h>
 
 struct vcpu {
   int desc;
@@ -13,6 +14,9 @@ struct vcpu {
 };
 
 int init_vcpu(struct vm *vm, struct vcpu *vcpu);
+
 void destroy_vcpu(struct vcpu *vcpu);
+
+int setup_regs(struct vcpu *vcpu, uint64_t entry);
 
 #endif /*VCPU_H*/
