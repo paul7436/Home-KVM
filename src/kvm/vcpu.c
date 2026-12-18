@@ -52,3 +52,27 @@ void destroy_vcpu(struct vcpu *vcpu) {
     vcpu->desc = -1;
   }
 }
+
+int setup_regs(struct vcpu *vcpu, uint64_t entry) {
+  struct kvm_sregs sregs;
+  if (ioctl(vcpu->desc, KVM_GET_SREGS, &sregs) < 0) {
+    perror("KVM_GET_SREGS");
+    return -1;
+  }
+  sregs.cs.base = 0;
+  sregs.cs.selector = 0;
+  if (ioctl(vcpu->desc, KVM_SET_SREGS, &sregs) < 0) {
+    perror("KVM_SET_SREGS");
+    return -1;
+  }
+
+  struct kvm_regs regs = {
+      .rip = entry,
+      .rflags = 0x2,
+  };
+  if (ioctl(vcpu->desc, KVM_SET_REGS, &regs) < 0) {
+    perror("KVM_SET_REGS");
+    return -1;
+  }
+  return 0;
+}
