@@ -13,9 +13,9 @@ struct vm {
 
 int init(struct vm *vm);
 
-int copy_to_guest(struct vm *vm, uint64_t guest_phys_addr, const void *src,
-                  size_t size);
-
 void destroy(struct vm *vm);
+
+int copy_to_guest(struct vm *vm, uint64_t guest_addr, const void *src,
+                  size_t size);
 
 #endif /* VM_H */
